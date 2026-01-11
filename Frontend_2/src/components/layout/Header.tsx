@@ -17,7 +17,6 @@ export function Header() {
         <Link
           to="/"
           onClick={(e) => {
-            // Logout on logo click and go to login page
             e.preventDefault();
             try {
               logout();
@@ -29,7 +28,7 @@ export function Header() {
           <div className="flex h-9 w-9 items-center justify-center rounded-lg gradient-primary">
             <Bot className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="font-heading text-xl font-bold">AI ToolHub</span>
+          <span className="font-heading text-xl font-bold">AI HUB</span>
         </Link>
 
         <nav className="flex items-center gap-2">
@@ -57,13 +56,14 @@ export function Header() {
             </Link>
           )}
 
-          <Button
+          {/* Mode Button - Always visible, no hover effects */}
+          {/* <Button
             variant={isAdmin ? "default" : "outline"}
             size="sm"
             className={cn("ml-2", isAdmin && "gradient-primary")}
           >
             {isAdmin ? "Admin Mode" : "User Mode"}
-          </Button>
+          </Button> */}
         </nav>
       </div>
     </header>

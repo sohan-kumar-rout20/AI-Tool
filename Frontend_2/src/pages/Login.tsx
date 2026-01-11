@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { motion } from "framer-motion";
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -9,6 +10,7 @@ const Login: React.FC = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [remember, setRemember] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -16,7 +18,6 @@ const Login: React.FC = () => {
     setLoading(true);
     try {
       const user = await login({ username: id, password });
-      // Navigate based on actual role from token
       navigate(user.role === "admin" ? "/admin" : "/", { replace: true });
     } catch (error: any) {
       setErr(error?.message ?? "Login failed");
@@ -26,74 +27,168 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 to-sky-800 p-6">
-      <div className="relative w-full max-w-3xl">
-        <div className="absolute -left-10 -top-10 w-48 h-48 rounded-full bg-gradient-to-tr from-purple-400 to-indigo-500 opacity-40 filter blur-3xl animate-blob animation-delay-2000"></div>
-        <div className="absolute -right-8 -bottom-8 w-56 h-56 rounded-full bg-gradient-to-br from-rose-400 to-orange-400 opacity-40 filter blur-3xl animate-blob animation-delay-4000"></div>
+    <div className="min-h-screen w-full bg-gradient-to-br from-gray-900 via-gray-950 to-black relative overflow-hidden">
+      {/* Animated background particles */}
+      <motion.div
+        className="absolute top-0 right-0 h-full w-1/2 z-0"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5 }}
+      >
+        {/* Floating neon circles */}
+        <div className="absolute w-6 h-6 bg-cyan-400 rounded-full opacity-50 animate-float1"></div>
+        <div className="absolute top-1/4 left-1/3 w-10 h-10 bg-purple-500 rounded-full opacity-40 animate-float2"></div>
+        <div className="absolute bottom-10 right-20 w-8 h-8 bg-pink-500 rounded-full opacity-40 animate-float3"></div>
+      </motion.div>
 
-        <div className="relative bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 md:p-12 shadow-xl">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 bg-gradient-to-br from-yellow-300 to-pink-500 rounded-lg flex items-center justify-center text-xl font-bold animate-pulse">
-              AI
-            </div>
-            <div>
-              <h1 className="text-2xl font-semibold text-white">
-                Welcome back
-              </h1>
-              <p className="text-sm text-slate-200/80">
-                Sign in with your role to continue
-              </p>
-            </div>
-          </div>
+      {/* Left panel: full height, half width */}
+      <motion.div
+        className="absolute top-0 left-0 h-full w-1/2 z-10 flex items-center justify-center"
+        initial={{ x: "-100%", opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 80, damping: 20 }}
+      >
+        <motion.div
+          className="bg-gray-800/85 backdrop-blur-lg border border-gray-700/50 rounded-3xl p-12 w-4/5 h-5/6 shadow-2xl flex flex-col justify-between"
+          initial={{ scale: 0.95 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 0.6 }}
+        >
+          {/* Top: Logo + App name */}
+          <motion.div
+            className="flex items-center gap-4 mb-8"
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.3 }}
+          >
+            
+          </motion.div>
 
-          <form onSubmit={submit} className="space-y-4">
-            <div>
-              <label className="text-sm text-slate-200">Username</label>
-              <input
-                value={id}
-                onChange={(e) => setId(e.target.value)}
-                className="w-full mt-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-400"
-                placeholder="Enter user id"
-                required
-              />
-            </div>
+          {/* Middle: Heading + Form */}
+          <motion.div
+            className="flex flex-col flex-1 justify-center"
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            <h2 className="text-4xl font-semibold text-white mb-2">
+              Welcome
+            </h2>
+            <p className="text-gray-300 mb-6">
+              Sign in to your AI dashboard to manage tools and insights.
+            </p>
 
-            <div>
-              <label className="text-sm text-slate-200">Password</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full mt-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
-                placeholder="Enter password"
-                required
-              />
-            </div>
+            <form onSubmit={submit} className="space-y-5">
+              {/* Username */}
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.6 }}
+              >
+                <label className="text-gray-300 text-sm">Username</label>
+                <input
+                  type="text"
+                  value={id}
+                  onChange={(e) => setId(e.target.value)}
+                  placeholder="Enter your username"
+                  required
+                  className="w-full mt-2 px-4 py-3 rounded-xl bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 transition"
+                />
+              </motion.div>
 
-            {/* Login only requires username + password. Role is determined by the backend token. */}
+              {/* Password */}
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.7 }}
+              >
+                <label className="text-gray-300 text-sm">Password</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  required
+                  className="w-full mt-2 px-4 py-3 rounded-xl bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
+                />
+              </motion.div>
 
-            {err && <div className="text-rose-400 text-sm">{err}</div>}
+              {/* Remember me / forgot password */}
+              <motion.div
+                className="flex items-center justify-between text-sm text-gray-300"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.8 }}
+              >
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={remember}
+                    onChange={() => setRemember(!remember)}
+                    className="accent-purple-500"
+                  />
+                  Remember me
+                </label>
+                <a href="/forgot" className="hover:text-purple-400 transition">
+                  Forgot password?
+                </a>
+              </motion.div>
 
-            <div className="flex items-center justify-between gap-4">
-              <button
+              {/* Error */}
+              {err && (
+                <motion.div
+                  className="text-red-500 text-sm animate-fadeIn"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.9 }}
+                >
+                  {err}
+                </motion.div>
+              )}
+
+              {/* Submit button */}
+              <motion.button
                 type="submit"
                 disabled={loading}
-                className="flex-1 bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-medium px-4 py-2 rounded-lg shadow hover:scale-[1.01] transition-transform"
+                className="w-full py-3 bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-medium rounded-xl shadow-lg hover:scale-105 active:scale-100 transition-transform"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1 }}
               >
                 {loading ? "Signing in..." : "Sign in"}
-              </button>
-            </div>
-          </form>
-          <p className="mt-6 text-xs text-slate-300/80">
+              </motion.button>
+            </form>
+          </motion.div>
+
+          {/* Bottom: Signup link */}
+          <motion.p
+            className="mt-6 text-gray-400 text-xs text-left"
+            initial={{ y: 10, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 1.1 }}
+          >
             Don't have an account?{" "}
-            <a href="/signup" className="text-sky-300 underline">
+            <a
+              href="/signup"
+              className="text-cyan-400 hover:text-cyan-300 underline"
+            >
               Sign up
             </a>
-            . Demo: if backend is not available, login will fail — use the
-            Signup page to create a user on the local backend.
-          </p>
-        </div>
-      </div>
+          </motion.p>
+        </motion.div>
+      </motion.div>
+
+      {/* Floating animations for right side */}
+      <style>{`
+        @keyframes float1 {0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+        @keyframes float2 {0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+        @keyframes float3 {0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+        .animate-float1 {animation: float1 4s ease-in-out infinite;}
+        .animate-float2 {animation: float2 5s ease-in-out infinite;}
+        .animate-float3 {animation: float3 6s ease-in-out infinite;}
+      `}</style>
     </div>
   );
 };
