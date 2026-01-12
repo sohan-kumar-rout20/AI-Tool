@@ -98,17 +98,6 @@ export function ToolCard({ tool, index = 0 }: ToolCardProps) {
             </div>
           </DialogContent>
         </Dialog>
-
-        {tool.website && (
-          <Button
-            variant="outline"
-            size="icon"
-            className="shrink-0 bg-gray-900 border-white/10 text-gray-300 hover:bg-gray-800 hover:text-white"
-            onClick={() => window.open(tool.website, "_blank")}
-          >
-            <ExternalLink className="h-4 w-4" />
-          </Button>
-        )}
       </CardFooter>
     </Card>
   );

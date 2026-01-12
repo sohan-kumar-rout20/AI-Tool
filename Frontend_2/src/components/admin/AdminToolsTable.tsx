@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Pencil, Trash2, Plus } from 'lucide-react';
+import { useState } from "react";
+import { Pencil, Trash2, Plus } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -7,8 +7,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
-import { Button } from '@/components/ui/button';
+} from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,14 +18,14 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { useApp } from '@/context/AppContext';
-import { AITool } from '@/types';
-import { CategoryBadge } from '@/components/tools/CategoryBadge';
-import { PricingBadge } from '@/components/tools/PricingBadge';
-import { StarRating } from '@/components/tools/StarRating';
-import { ToolFormDialog } from './ToolFormDialog';
-import { toast } from 'sonner';
+} from "@/components/ui/alert-dialog";
+import { useApp } from "@/context/AppContext";
+import { AITool } from "@/types";
+import { CategoryBadge } from "@/components/tools/CategoryBadge";
+import { PricingBadge } from "@/components/tools/PricingBadge";
+import { StarRating } from "@/components/tools/StarRating";
+import { ToolFormDialog } from "./ToolFormDialog";
+import { toast } from "sonner";
 
 export function AdminToolsTable() {
   const { tools, deleteTool } = useApp();
@@ -52,19 +52,17 @@ export function AdminToolsTable() {
   const handleDeleteConfirm = () => {
     if (toolToDelete) {
       deleteTool(toolToDelete.id);
-      toast.success('Tool deleted successfully!');
+      toast.success("Tool deleted successfully!");
     }
     setDeleteDialogOpen(false);
     setToolToDelete(null);
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 text-gray-200">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h2 className="font-heading text-xl font-semibold text-gray-200">
-          Manage Tools
-        </h2>
+        <h2 className="font-heading text-xl font-semibold">Manage Tools</h2>
         <Button
           onClick={handleAdd}
           className="gap-2 bg-gray-700 hover:bg-gray-600 text-gray-100"
@@ -101,7 +99,7 @@ export function AdminToolsTable() {
                 </TableCell>
               </TableRow>
             ) : (
-              tools.map(tool => (
+              tools.map((tool) => (
                 <TableRow
                   key={tool.id}
                   className="border-b border-white/5 hover:bg-gray-700/40 transition"
@@ -173,12 +171,13 @@ export function AdminToolsTable() {
               Delete Tool
             </AlertDialogTitle>
             <AlertDialogDescription className="text-gray-400">
-              Are you sure you want to delete "{toolToDelete?.name}"? This action
-              cannot be undone and will also delete all associated reviews.
+              Are you sure you want to delete "{toolToDelete?.name}"? This
+              action cannot be undone and will also delete all associated
+              reviews.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="bg-gray-700 text-gray-200 hover:bg-gray-600">
+            <AlertDialogCancel className="text-gray-400 border border-gray-700 hover:bg-gray-800/40">
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction

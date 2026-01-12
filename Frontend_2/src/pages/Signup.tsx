@@ -40,10 +40,45 @@ const Signup: React.FC = () => {
         <div className="absolute bottom-10 right-20 w-8 h-8 bg-pink-500 rounded-full opacity-40 animate-float3"></div>
       </motion.div>
 
-      {/* Left panel */}
+      {/* Left panel: brief app descriptions */}
       <motion.div
         className="absolute top-0 left-0 h-full w-1/2 z-10 flex items-center justify-center"
-        initial={{ x: "-100%", opacity: 0 }}
+        initial={{ x: "-50%", opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 80, damping: 20 }}
+      >
+        <div className="p-12 w-4/5">
+          <h1 className="text-5xl font-bold text-white mb-4">AI ToolHub</h1>
+          <p className="text-gray-300 mb-6 text-lg">
+            Discover, review and manage AI tools all in one place. Get insights,
+            track ratings, and collaborate with your team.
+          </p>
+
+          <ul className="space-y-4 text-gray-300">
+            <li className="flex items-start gap-3">
+              <span className="inline-block w-2 h-2 rounded-full bg-cyan-400 mt-2" />
+              <span>Curated AI tools across multiple categories</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="inline-block w-2 h-2 rounded-full bg-purple-400 mt-2" />
+              <span>Reviews and rating moderation by admins</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="inline-block w-2 h-2 rounded-full bg-pink-400 mt-2" />
+              <span>Easy tool management for admins and teams</span>
+            </li>
+          </ul>
+
+          <p className="mt-8 text-gray-400">
+            Join now to start contributing reviews or manage tools as an admin.
+          </p>
+        </div>
+      </motion.div>
+
+      {/* Right panel: signup form */}
+      <motion.div
+        className="absolute top-0 right-0 h-full w-1/2 z-10 flex items-center justify-center"
+        initial={{ x: "50%", opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 80, damping: 20 }}
       >
@@ -64,7 +99,9 @@ const Signup: React.FC = () => {
               AI
             </div>
             <div>
-              <h1 className="text-xl font-semibold text-white">Create Account</h1>
+              <h1 className="text-xl font-semibold text-white">
+                Create Account
+              </h1>
               <p className="text-gray-400 text-sm">
                 Join the AI tools platform today
               </p>
@@ -118,25 +155,6 @@ const Signup: React.FC = () => {
                   required
                   className="w-full mt-2 px-4 py-3 rounded-xl bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
                 />
-              </motion.div>
-
-              {/* Role */}
-              <motion.div
-                initial={{ x: -20, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.8 }}
-              >
-                <label className="text-gray-300 text-sm">Role</label>
-                <select
-                  value={role}
-                  onChange={(e) =>
-                    setRole(e.target.value as "admin" | "user")
-                  }
-                  className="w-full mt-2 px-4 py-3 rounded-xl bg-gray-900 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-pink-500"
-                >
-                  <option value="user">User</option>
-                  <option value="admin">Admin</option>
-                </select>
               </motion.div>
 
               {/* Error */}

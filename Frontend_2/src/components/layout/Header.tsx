@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Bot, LayoutDashboard, Search } from "lucide-react";
+import { Bot, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useApp } from "@/context/AppContext";
 import { cn } from "@/lib/utils";
@@ -7,12 +7,12 @@ import { useAuth } from "@/context/AuthContext";
 
 export function Header() {
   const { isAdmin } = useApp();
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-lg">
+    <header className="sticky top-0 z-50 border-b border-gray-800 bg-gray-900 text-white">
       <div className="container flex h-16 items-center justify-between">
         <Link
           to="/"
@@ -31,19 +31,8 @@ export function Header() {
           <span className="font-heading text-xl font-bold">AI HUB</span>
         </Link>
 
-        <nav className="flex items-center gap-2">
-          <Link to="/">
-            <Button
-              variant={location.pathname === "/" ? "secondary" : "ghost"}
-              size="sm"
-              className="gap-2"
-            >
-              <Search className="h-4 w-4" />
-              <span className="hidden sm:inline">Discover</span>
-            </Button>
-          </Link>
-
-          {isAdmin && (
+        <nav className="flex items-center gap-4">
+          {/* {isAdmin && (
             <Link to="/admin">
               <Button
                 variant={location.pathname === "/admin" ? "secondary" : "ghost"}
@@ -54,16 +43,38 @@ export function Header() {
                 <span className="hidden sm:inline">Admin</span>
               </Button>
             </Link>
-          )}
+          )} */}
 
-          {/* Mode Button - Always visible, no hover effects */}
-          {/* <Button
-            variant={isAdmin ? "default" : "outline"}
-            size="sm"
-            className={cn("ml-2", isAdmin && "gradient-primary")}
-          >
-            {isAdmin ? "Admin Mode" : "User Mode"}
-          </Button> */}
+          {/* Current user display + Logout */}
+          <div className="ml-2 flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="gap-2"
+              aria-label="Current user"
+            >
+              <div className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gray-700 text-sm font-medium text-white">
+                {user?.username ? user.username.charAt(0).toUpperCase() : "G"}
+              </div>
+              <span className="hidden sm:inline">
+                {user?.username ?? "Guest"}
+              </span>
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="sm"
+              className="ml-2 text-white hover:bg-gray-800/60"
+              onClick={() => {
+                try {
+                  logout();
+                } catch {}
+                navigate("/login");
+              }}
+            >
+              Logout
+            </Button>
+          </div>
         </nav>
       </div>
     </header>

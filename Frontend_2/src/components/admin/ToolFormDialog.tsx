@@ -113,14 +113,16 @@ export function ToolFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg bg-gray-900 text-gray-200 border border-white/10">
         <DialogHeader>
           <DialogTitle>{isEditing ? "Edit Tool" : "Add New Tool"}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Tool Name *</Label>
+            <Label htmlFor="name" className="text-gray-200">
+              Tool Name *
+            </Label>
             <Input
               id="name"
               value={formData.name}
@@ -129,11 +131,14 @@ export function ToolFormDialog({
               }
               placeholder="e.g., GitHub Copilot"
               maxLength={100}
+              className="bg-gray-800 text-white placeholder-gray-400 border-gray-700"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">Description *</Label>
+            <Label htmlFor="description" className="text-gray-200">
+              Description *
+            </Label>
             <Textarea
               id="description"
               value={formData.description}
@@ -143,11 +148,14 @@ export function ToolFormDialog({
               placeholder="Brief description of the tool..."
               rows={3}
               maxLength={500}
+              className="bg-gray-800 text-white placeholder-gray-400 border-gray-700"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="useCase">Use Case *</Label>
+            <Label htmlFor="useCase" className="text-gray-200">
+              Use Case *
+            </Label>
             <Input
               id="useCase"
               value={formData.useCase}
@@ -156,19 +164,20 @@ export function ToolFormDialog({
               }
               placeholder="e.g., Content creation, customer support"
               maxLength={200}
+              className="bg-gray-800 text-white placeholder-gray-400 border-gray-700"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Category *</Label>
+              <Label className="text-gray-200">Category *</Label>
               <Select
                 value={formData.category}
                 onValueChange={(value) =>
                   setFormData({ ...formData, category: value as Category })
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="bg-gray-800 text-white border-gray-700">
                   <SelectValue placeholder="Select category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -182,7 +191,7 @@ export function ToolFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label>Pricing *</Label>
+              <Label className="text-gray-200">Pricing *</Label>
               <Select
                 value={formData.pricingModel}
                 onValueChange={(value) =>
@@ -192,7 +201,7 @@ export function ToolFormDialog({
                   })
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="bg-gray-800 text-white border-gray-700">
                   <SelectValue placeholder="Select pricing" />
                 </SelectTrigger>
                 <SelectContent>
@@ -207,7 +216,9 @@ export function ToolFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="website">Website URL</Label>
+            <Label htmlFor="website" className="text-gray-200">
+              Website URL
+            </Label>
             <Input
               id="website"
               type="url"
@@ -216,6 +227,7 @@ export function ToolFormDialog({
                 setFormData({ ...formData, website: e.target.value })
               }
               placeholder="https://..."
+              className="bg-gray-800 text-white placeholder-gray-400 border-gray-700"
             />
           </div>
 
@@ -223,12 +235,15 @@ export function ToolFormDialog({
             <Button
               type="button"
               variant="outline"
-              className="flex-1"
+              className="flex-1 text-gray-400 border border-gray-700 hover:bg-gray-800/40"
               onClick={() => onOpenChange(false)}
             >
               Cancel
             </Button>
-            <Button type="submit" className="flex-1">
+            <Button
+              type="submit"
+              className="flex-1 bg-gray-700 text-gray-100 hover:bg-gray-600"
+            >
               {isEditing ? "Save Changes" : "Add Tool"}
             </Button>
           </div>

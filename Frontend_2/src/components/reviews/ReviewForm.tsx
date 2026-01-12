@@ -84,25 +84,28 @@ export function ReviewForm({ toolId }: ReviewFormProps) {
   };
 
   return (
-    <Card>
+    <Card className="bg-gray-900 text-white border border-gray-800">
       <CardHeader>
-        <CardTitle className="text-lg">Write a Review</CardTitle>
+        <CardTitle className="text-lg text-white">Write a Review</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="userName">Your Name</Label>
+            <Label htmlFor="userName" className="text-gray-200">
+              Your Name
+            </Label>
             <Input
               id="userName"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
               placeholder="Enter your name"
               maxLength={50}
+              className="bg-gray-800 text-white placeholder-gray-400 border-gray-700"
             />
           </div>
 
           <div className="space-y-2">
-            <Label>Rating</Label>
+            <Label className="text-gray-200">Rating</Label>
             <StarRating
               rating={rating}
               size="lg"
@@ -112,7 +115,9 @@ export function ReviewForm({ toolId }: ReviewFormProps) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="comment">Comment (Optional)</Label>
+            <Label htmlFor="comment" className="text-gray-200">
+              Comment (Optional)
+            </Label>
             <Textarea
               id="comment"
               value={comment}
@@ -120,14 +125,16 @@ export function ReviewForm({ toolId }: ReviewFormProps) {
               placeholder="Share your experience with this tool..."
               rows={4}
               maxLength={500}
+              className="bg-gray-800 text-white placeholder-gray-400 border-gray-700"
             />
-            <p className="text-xs text-muted-foreground text-right">
+            <p className="text-xs text-gray-400 text-right">
               {comment.length}/500
             </p>
           </div>
 
           <Button
             type="submit"
+            variant="default"
             className="w-full gap-2"
             disabled={isSubmitting || rating === 0 || !userName.trim()}
           >

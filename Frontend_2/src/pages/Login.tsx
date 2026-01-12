@@ -41,10 +41,45 @@ const Login: React.FC = () => {
         <div className="absolute bottom-10 right-20 w-8 h-8 bg-pink-500 rounded-full opacity-40 animate-float3"></div>
       </motion.div>
 
-      {/* Left panel: full height, half width */}
+      {/* Left panel: brief app descriptions */}
       <motion.div
         className="absolute top-0 left-0 h-full w-1/2 z-10 flex items-center justify-center"
-        initial={{ x: "-100%", opacity: 0 }}
+        initial={{ x: "-50%", opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 80, damping: 20 }}
+      >
+        <div className="p-12 w-4/5">
+          <h1 className="text-5xl font-bold text-white mb-4">AI ToolHub</h1>
+          <p className="text-gray-300 mb-6 text-lg">
+            Discover, review and manage AI tools all in one place. Get insights,
+            track ratings, and collaborate with your team.
+          </p>
+
+          <ul className="space-y-4 text-gray-300">
+            <li className="flex items-start gap-3">
+              <span className="inline-block w-2 h-2 rounded-full bg-cyan-400 mt-2" />
+              <span>Curated AI tools across multiple categories</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="inline-block w-2 h-2 rounded-full bg-purple-400 mt-2" />
+              <span>Reviews and rating moderation by admins</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="inline-block w-2 h-2 rounded-full bg-pink-400 mt-2" />
+              <span>Easy tool management for admins and teams</span>
+            </li>
+          </ul>
+
+          <p className="mt-8 text-gray-400">
+            Join now to start contributing reviews or manage tools as an admin.
+          </p>
+        </div>
+      </motion.div>
+
+      {/* Right panel: auth form */}
+      <motion.div
+        className="absolute top-0 right-0 h-full w-1/2 z-10 flex items-center justify-center"
+        initial={{ x: "50%", opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 80, damping: 20 }}
       >
@@ -54,16 +89,6 @@ const Login: React.FC = () => {
           animate={{ scale: 1 }}
           transition={{ duration: 0.6 }}
         >
-          {/* Top: Logo + App name */}
-          <motion.div
-            className="flex items-center gap-4 mb-8"
-            initial={{ y: -20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3 }}
-          >
-            
-          </motion.div>
-
           {/* Middle: Heading + Form */}
           <motion.div
             className="flex flex-col flex-1 justify-center"
@@ -71,9 +96,7 @@ const Login: React.FC = () => {
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.5 }}
           >
-            <h2 className="text-4xl font-semibold text-white mb-2">
-              Welcome
-            </h2>
+            <h2 className="text-4xl font-semibold text-white mb-2">Welcome</h2>
             <p className="text-gray-300 mb-6">
               Sign in to your AI dashboard to manage tools and insights.
             </p>
